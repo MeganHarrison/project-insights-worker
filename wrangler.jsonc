@@ -1,0 +1,48 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+	"name": "insights-worker",
+	"main": "src/index.ts",
+    "compatibility_date": "2024-09-23",
+
+    "compatibility_flags": [
+			  "nodejs_compat"
+			],
+
+    "observability": {
+		  "enabled": true
+		},
+
+		"vars": {
+            "ENVIRONMENT": "production",
+            "MAX_BATCH_SIZE": "10",
+            "RETRY_ATTEMPTS": "3",
+            "PROCESSING_TIMEOUT": "300000"
+          },
+  
+          "env": {
+            "production": {
+              "vars": {
+                "ENVIRONMENT": "production",
+                "MAX_BATCH_SIZE": "10",
+                "RETRY_ATTEMPTS": "3",
+                "PROCESSING_TIMEOUT": "300000"
+              }
+            },
+            "staging": {
+              "vars": {
+                "ENVIRONMENT": "staging",
+                "MAX_BATCH_SIZE": "5",
+                "RETRY_ATTEMPTS": "2",
+                "PROCESSING_TIMEOUT": "180000"
+              }
+            },
+            "development": {
+              "vars": {
+                "ENVIRONMENT": "development",
+                "MAX_BATCH_SIZE": "3",
+                "RETRY_ATTEMPTS": "1",
+                "PROCESSING_TIMEOUT": "120000"
+              }
+            }
+          }
+        }
